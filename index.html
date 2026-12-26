@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Regex Tester — test regular expressions live with highlighted matches, capture groups and replace preview.">
+<title>Regex Tester</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<span class="badge">🔍 Developer tool · Runs locally</span>
+<h1>Regex <span>Tester</span></h1>
+<p>Type a pattern and see matches highlighted live, with capture groups and a replace preview.<br><em>Gõ biểu thức chính quy và xem kết quả khớp được tô sáng ngay, kèm nhóm bắt và xem trước thay thế.</em></p>
+<div class="stats">
+<div class="stat"><b id="statMatches">0</b><span>matches</span></div>
+<div class="stat"><b id="statGroups">0</b><span>capture groups</span></div>
+<div class="stat"><b id="statChars">0</b><span>characters tested</span></div>
+<div class="stat"><b id="statValid">—</b><span>pattern valid?</span></div>
+</div>
+</header>
+<main>
+<section class="card">
+<div class="field"><label for="patternInput">Pattern</label>
+<input type="text" id="patternInput" value="\b[\w.+-]+@[\w-]+\.[\w.]+\b" spellcheck="false" autocomplete="off"></div>
+<div class="flags" id="flagRow">
+<label><input type="checkbox" id="flagG" checked> g <span>global</span></label>
+<label><input type="checkbox" id="flagI"> i <span>ignore case</span></label>
+<label><input type="checkbox" id="flagM"> m <span>multiline</span></label>
+<label><input type="checkbox" id="flagS"> s <span>dot matches newline</span></label>
+<label><input type="checkbox" id="flagU"> u <span>unicode</span></label>
+</div>
+<div class="field"><label for="presetSelect">Presets</label>
+<select id="presetSelect">
+<option value="">Choose a preset…</option>
+<option value="email">Email address</option>
+<option value="phone">Vietnamese phone number</option>
+<option value="date">Date dd/mm/yyyy</option>
+<option value="url">URL</option>
+<option value="number">Number with decimals</option>
+<option value="hashtag">Hashtag</option>
+</select></div>
+<p class="error" id="errorLine" role="alert"></p>
+<div class="field"><label for="testInput">Test text</label>
+<textarea id="testInput" rows="6" spellcheck="false">Contact us at hello@example.com or support.team+vn@company.co.vn.
+Call 0901 234 567 before 25/12/2026 — see https://example.com/help #support #toeic2026</textarea></div>
+<h2>Highlighted</h2>
+<pre class="highlight" id="highlightBox"></pre>
+</section>
+<section class="card">
+<h2>Matches</h2>
+<ul class="history" id="matchList"></ul>
+<div class="field"><label for="replaceInput">Replace with (use $1, $2… for groups)</label>
+<input type="text" id="replaceInput" value="[email hidden]" spellcheck="false"></div>
+<h2>Replace preview</h2>
+<pre class="highlight" id="replaceBox"></pre>
+<div class="btn-row">
+<button class="btn primary" id="copyMatchesBtn" type="button">Copy matches</button>
+<button class="btn" id="copyReplaceBtn" type="button">Copy replaced text</button>
+</div>
+<p class="muted" id="copyNote">Everything runs in your browser — your text is never uploaded.</p>
+</section>
+</main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
